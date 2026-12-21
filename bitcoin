@@ -425,7 +425,7 @@ alias bcmake-ct="cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
 # Build and test
 alias bcbuild="cmake --build build -j $NCORES_"
 alias bctest="ctest --test-dir build -j $NCORES_"
-alias bftest="build/test/functional/test_runner.py -j $NCORES_"
+alias bftest="python build/test/functional/test_runner.py -j $NCORES_"
 
 # Full cycle: configure, build, unit tests
 alias bb="bcmake && bcbuild && bctest"
@@ -507,9 +507,7 @@ alias btest-clean="rm -rf $BTEST_/cache; pkill -9 bitcoind;"
 #-------------------------===<<< Functional tests >>>===----------------------#
 
 # Functional tests
-btest-plain() {
-    python build/test/functional/test_runner.py/test_runner.py "$@"
-}
+alias btest-plain="python $BFUNC_/test_runner.py"
 
 # Attach ramdisk support to functional tests
 # Note: Have to manually create and destroy the ramdisk

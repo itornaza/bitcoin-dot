@@ -507,7 +507,9 @@ alias btest-clean="rm -rf $BTEST_/cache; pkill -9 bitcoind;"
 #-------------------------===<<< Functional tests >>>===----------------------#
 
 # Functional tests
-alias btest-plain="$BFUNC_/test_runner.py"
+btest-plain() {
+    python build/test/functional/test_runner.py/test_runner.py "$@"
+}
 
 # Attach ramdisk support to functional tests
 # Note: Have to manually create and destroy the ramdisk

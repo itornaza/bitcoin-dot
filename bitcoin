@@ -99,7 +99,7 @@ export BGMASTER_="master"
 alias btools="brew install cmake ccache llvm berkeley-db@4 automake boost \
               libevent libnatpmp libtool miniupmpc pkg-config python \
               qrencode qt@5 sqlite zeromq flame doxygen graphviz lcov \
-              bear clang-format flake8 mypy codespell vulture"
+              bear clang-format flake8 mypy codespell vulture capnp"
 
 # Install Xcode tools
 # % xcode-select --install
@@ -113,7 +113,7 @@ btools-update() {
     brew cleanup;
 }
 
-# Make sure you are using the latest python 3 release first with `which python`  
+# Make sure you are using the latest python 3 release first with `which python`
 alias bpips="/usr/bin/python3 -m pip install pyzmq"
 
 #-----------------------------------------------------------------------------#
@@ -425,7 +425,7 @@ alias bcmake-ct="cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
 # Build and test
 alias bcbuild="cmake --build build -j $NCORES_"
 alias bctest="ctest --test-dir build -j $NCORES_"
-alias bftest="python build/test/functional/test_runner.py -j $NCORES_"
+alias bftest="python $BFUNC_/test_runner.py -j $NCORES_"
 
 # Full cycle: configure, build, unit tests
 alias bb="bcmake && bcbuild && bctest"
@@ -452,7 +452,6 @@ alias bconfigure-debug="./autogen.sh && ./configure CC=$BC_ CXX=$BCPP_ \
 alias bconfigure-tsan="bconfigure-debug -sanitize=thread -02 -g"
 alias bconfigure-fuzz="./autogen.sh && ./configure CC=$BC_ CXX=$BCPP_ \
                       --enable-fuzz --with-sanitizers=fuzzer,address,undefined"
-
 
 # Sign the bitcoin binaries in order for macos to let you run them
 bsign() {
@@ -507,7 +506,7 @@ alias btest-clean="rm -rf $BTEST_/cache; pkill -9 bitcoind;"
 #-------------------------===<<< Functional tests >>>===----------------------#
 
 # Functional tests
-alias btest-plain="python $BFUNC_/test_runner.py"
+alias btest-plain="bftest"
 
 # Attach ramdisk support to functional tests
 # Note: Have to manually create and destroy the ramdisk
@@ -764,7 +763,8 @@ terminal instead of Github
       can use the HEAD~ for a shortcut to the commit hashes as well
     % git difftool <last-reviewed-commit> <new-commit> -- <file>
 
-    - Note: If the \"-- <file>\" is left over, it will go to all of them sequentially
+    - Note: If the \"-- <file>\" is left over, it will go to all of them 
+      sequentially
 
     - Open all the changed files without the diff info
     % bgd-files-open <number-of-commits-backwards>
@@ -952,7 +952,7 @@ bh-lldb() {
     % b
     % lldb
     (lldb) process attach --name test_bitcoin --waitfor
- 
+
     Open another terminal window
     % btest-unit-one <module> <test-case>
 

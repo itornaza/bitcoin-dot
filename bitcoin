@@ -26,8 +26,8 @@
 # 6. Visual Studio Code optional integration                                  #
 #    - If you are using visual studio code, there is an optional associated   #
 #      file with debug configuration options and instructions in its comments #
-#      section                                                                #                                                                       
-#    - Also, if you select vscode as the default editor below, difftool is    # 
+#      section                                                                #
+#    - Also, if you select vscode as the default editor below, difftool is    #
 #      setup to open the diffs there as well for more visual aid on changes   #
 #                                                                             #
 # 7. To check what an alias does after sourcing the file, try:                #
@@ -160,7 +160,7 @@ alias bitcoind="bitcoind -datadir=$BDATA_EXT_HDD_"
 alias bitcoin-clin="bitcoin-cli -named"
 
 # LOCAL: bitcoind and bitcoin-cli within the scope of bitcoin core project path
-alias bd="$BINPATH_/bitcoind"
+alias bd="$BINPATH_/bitcoind"/bb/
 alias bd-ext-hdd="$BINPATH_/bitcoind -datadir=$BDATA_EXT_HDD_"
 alias bdqt="$BINPATH_/qt/bitcoin-qt"
 alias bcli="$BINPATH_/bitcoin-cli"
@@ -397,8 +397,8 @@ alias blldb=$BLLDB_
 # List all cmake build options
 alias bcmake-options="cmake -B build -LH"
 
-# Standard config
-alias bcmake="cmake -B build -DWITH_BDB=ON \
+# Standard config (brew LLVM toolchain)
+alias bcmake="cmake -B build \
              -DCMAKE_C_COMPILER=$BC_ -DCMAKE_CXX_COMPILER=$BCPP_"
 
 # Debug symbols, use ccmake to confirm DCMAKE_BUILD_TYPE is set to Debug

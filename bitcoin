@@ -397,37 +397,41 @@ alias blldb=$BLLDB_
 # List all cmake build options
 alias bcmake-options="cmake -B build -LH"
 
-# Standard config (brew LLVM toolchain)
+# Standard config (Apple clang, as in doc/build-osx.md)
 alias bcmake="cmake -B build \
-             -DCMAKE_C_COMPILER=$BC_ -DCMAKE_CXX_COMPILER=$BCPP_"
+              -DCMAKE_C_COMPILER=/usr/bin/clang \
+              -DCMAKE_CXX_COMPILER=/usr/bin/clang++"
 
-# Debug symbols, use ccmake to confirm DCMAKE_BUILD_TYPE is set to Debug
-alias bcmake-debug="cmake -B build -DWITH_BDB=ON \
-                    -DCMAKE_C_COMPILER=$BC_ -DCMAKE_CXX_COMPILER=$BCPP_ \
-                    -DCMAKE_BUILD_TYPE=Debug"
+# Debug build
+alias bcmake-debug="cmake -B build -DCMAKE_BUILD_TYPE=Debug \
+                    -DCMAKE_C_COMPILER=/usr/bin/clang \
+                    -DCMAKE_CXX_COMPILER=/usr/bin/clang++"
 
-# With gui
-alias bcmake-gui= "cmake -B build -DBUILD_GUI=ON \
-                  -DCMAKE_C_COMPILER=$BC_ -DCMAKE_CXX_COMPILER=$BCPP"
+# With GUI (needs qt from brew)
+alias bcmake-gui="cmake -B build -DBUILD_GUI=ON \
+                  -DCMAKE_C_COMPILER=/usr/bin/clang \
+                  -DCMAKE_CXX_COMPILER=/usr/bin/clang++"
 
 # Without wallet
 alias bcmake-nowallet="cmake -B build -DENABLE_WALLET=OFF \
-                      -DCMAKE_C_COMPILER=$BC_ -DCMAKE_CXX_COMPILER=$BCPP"
+                      -DCMAKE_C_COMPILER=/usr/bin/clang \
+                      -DCMAKE_CXX_COMPILER=/usr/bin/clang++"
 
-# Clang-tidy
-alias bcmake-ct="cmake -B build \
-                  -DCMAKE_C_COMPILER=$BC_ -DCMAKE_CXX_COMPILER=$BCPP_ \ 
-                  -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+# compile_commands.json for clang-tidy and your vim LSP
+alias bcmake-ct="cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+                 -DCMAKE_C_COMPILER=/usr/bin/clang \
+                 -DCMAKE_CXX_COMPILER=/usr/bin/clang++"
 
-# CMake builds
+# Build and test
 alias bcbuild="cmake --build build -j $NCORES_"
 alias bctest="ctest --test-dir build -j $NCORES_"
+alias bftest="build/test/functional/test_runner.py -j $NCORES_"
 
-# Build complete toolchain
+# Full cycle: configure, build, unit tests
 alias bb="bcmake && bcbuild && bctest"
 
-# Nuke the build directory to start from scratch
-alias bnuke="rm -fr $BINPATH_"
+# Nuke the whole build directory
+alias bnuke="rm -fr $BPATH_/build"
 
 # Make plain commands to be executed from within the build directory
 # Note: For versions prior to v28.0 
